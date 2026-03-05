@@ -1,0 +1,373 @@
+\documentclass[a4paper,12pt, russian]{article}
+
+\input{preambule.tex}
+
+\renewcommand{\thefigure}{<<app_index>>.\arabic{figure}}
+\renewcommand{\thetable}{<<app_index>>.\arabic{table}}
+
+% ===== ПЕРЕМЕННЫЕ =====
+\newcommand{\DeviceName}{<<DeviceName>>}
+
+% === КОМАНДЫ ДЛЯ УПРОЩЕНИЯ ЖИЗНИ ===
+\newcommand{\Water}{\text{воды}}
+\newcommand{\ha}{\text{ха}}
+\newcommand{\boil}{\text{кип}}
+\newcommand{\inner}{\text{вн}}
+\newcommand{\out}{\text{нар}}
+\newcommand{\tr}{\text{тр}}
+\newcommand{\trI}{\text{тр1}}
+\setcounter{page}{<<page_num>>}
+
+\begin{document}
+	% === Настроенная рамка ===
+	\input{Frame.tex}
+	
+	\section{Приложение <<app_index>>}
+	\begin{center}
+		(<<must>>)
+	\end{center}
+	\subsection{Расчёт испарителя}
+	Нагреваемое тело -- хладагент <<frehon>>, нагревающее тело -- вода.
+	
+	В качестве исходной конструкции, на основании которой будет проводиться расчёт, примем горизонтальный кожухотрубный теплообменник, в трубках которого кипит хладагент, а в междтрубном пространстве -- вода.
+	
+	Тепловая нагрузка -- \SI{<<Q0>>}{\kW}
+	
+	Температура воды на входе в испаритель -- \SI{<<Twater>>}{\degreeCelsius}
+	
+	Расход воды -- \SI{<<Gwater>>}{\cubic\meter\per\hour}
+	
+	\begin{table}
+		\centering
+		\caption{Исходные данные}
+		\begin{tabular}{|c|c|c|c|}
+		\hline
+		\textbf{Физическая величина} & \textbf{Размерность} & \textbf{Вода} & \textbf{<<frehon>>} \\
+		\hline
+		Удельная теплоёмкость & \si{\joule\per\kilogram\per\kelvin}
+		 & <<c_w>> &  \\
+		\hline
+		Плотность & \si{\kilogram\per\cubic\meter} & <<rho_w>> & <<rho_fr>> \\
+		\hline
+		Кинематическая вязкость & \si{\square\meter\per\second} & \num{<<v_w>>} & \num{<<v_fr>>} \\
+		\hline
+		Теплопроводность & \si{\watt\per\meter\per\kelvin} & <<lambda_w>> & <<lambda_fr>> \\
+		\hline
+		Динамическая вязкость & \si{\pascal\second} &  & \num{<<mu_fr>>} \\
+		\hline
+	\end{tabular}
+		
+	\end{table}
+	
+	Зная необходимую мощность испарителя из расчёта цикла, найдём величину охлаждения воды в испарителе:
+	
+	\[ \Delta T_{\Water} = \frac{Q_\text{и}}{G_\Water \cdot c_\Water \cdot \rho_\Water} = \SI{<<Dt>>}{\degreeCelsius} \]
+	
+	Где $Q_\text{и}$ -- мощность испарителя, \si{\kW};
+	
+	$G_\Water$ -- расход воды, \si{\cubic\meter\per\hour};
+	
+	$c_\Water$ -- теплоёмкость воды, \si{\joule\per\kilogram\per\kelvin};
+	
+	$\rho_\Water$ -- плотность воды, \si{\kilogram\per\cubic\meter} \\
+	
+	Тогда температура охлаждаемой воды на выходе из испарителя определится как:
+	
+	\[  T_\text{в2} = T_\text{в1} - \Delta T_\Water = \SI{<<Tw2>>}{\degreeCelsius}\]
+	
+	где $T_\text{в1}$ -- Температура воды на входе в испаритель, \textcelsius;
+	
+	Среднюю логарифмическую разность температур найдём из формулы:
+	
+	\[ \theta_m = \frac{\Delta T_\Water}{\ln{\left( \frac{T_\text{в1} - T_\boil}{T_\text{в2} - T_\boil}\right) }} \] \\
+	
+	где $T_\boil$ -- температура кипения хладагента, \textcelsius. В расчёте мы принимаем её
+	равной \SI{<<Tboil>>}{\degreeCelsius} из расчёта холодильного цикла.
+	
+	Теплопередающая поверхность испарителя представляет собой трубки с
+	внутренним оребрением. Их геометрические параметры приведены в таблице ниже.
+	
+	\begin{table}
+		\centering
+		\caption{Геометрические характеристики испарителя}
+		\begin{tabular}{|c|c|}
+		\hline
+		\textbf{Параметр} & \textbf{Значение} \\
+		\hline
+		Наружний диаметр, мм & <<Dout>> \\
+		\hline
+		Внутренний диаметр, мм & <<Din>> \\
+		\hline
+		Число трубок по одному ходу & <<Ntubes>> \\
+		\hline
+		Число каналов & <<Nch>> \\
+		\hline
+		Толщина ребра у основания, мм & <<sig0>> \\
+		\hline
+		Толщина ребра снаружи, мм & <<sig1>> \\
+		\hline
+		Горизонтальный шаг труб & <<s1>> \\
+		\hline
+		Диаметр сердечника, мм & <<Dcore>> \\
+		\hline
+		Высота стенки сердечника, мм & <<Hcore>> \\
+		\hline
+		Угол установки ребра наружний, град & <<phi1>> \\
+		\hline
+		Угол установки ребра внутренний, град& <<phi2>> \\
+		\hline
+	\end{tabular}
+		
+	\end{table}
+	\FloatBarrier
+	Определим основные параметры и коэффициенты оребрения. В первую очередь при расчёте нужно посчитать особенности внутреннего оребрения. Определим площадь трапеции одного из 10 внутренних рёбер:
+	
+	\[ s_\text{трап} = \delta_\text{ср} \cdot h_\text{рс} = \SI{<<s_tr>>}{\square\meter}\]
+	
+	Где $\delta_\text{ср}$ -- средняя толщина ребра, мм;
+	
+	$h_\text{рс}$ -- высота стенки сердечника, мм
+	
+	Найдем площадь наружного сектора ребра:
+	
+	\[ S_\text{сектнар} =  \pi \cdot \left(\frac{d_\inner}{2} \right)^2 \cdot \frac{\varphi_1}{360\deg} - \frac{d_\inner^2 \cdot \sin{\varphi_1}}{8} = \SI{<<Ssect_out>>}{\square\meter}\]
+
+	Где $\varphi_1$ -- наружний угол ребра, $\deg$;
+	
+	$d_\inner$ -- внутренний диаметр ребра, мм;
+	
+	Найдем площадь внутреннего сектора ребра:
+	
+	\[ S_\text{сектвнутр} =  \pi \cdot \left(\frac{d_\text{серд}}{2} \right)^2 \cdot \frac{\varphi_2}{360\deg} - \frac{d_\text{серд}^2 \cdot \sin{\varphi_2}}{8} = \SI{<<Ssect_in>>}{\square\meter}\]
+	
+	Теперь, зная необходимые площади найдём живое сечение:
+	
+	\[ F_\text{живсеч} = \frac{\pi \cdot (d_\inner^2 - d_\text{серд}^2)}{4} - n_\text{к} \cdot (s_\text{трап} +S_\text{сектнар}+S_\text{сектвнутр}) = \SI{<<Slive>>}{\square\meter}\]
+	
+	Где $n_\text{к}$ -- число каналов в трубке
+	
+	Длина наружной дуги в сечении:
+	
+	\[ l_\text{нар} = \frac{\left(\frac{360}{n_\text{к}}-\varphi_1\right) \cdot \pi \cdot \left(\frac{d_\inner}{2}\right)}{180}  = \SI{<<Length_out>>}{\meter}\]
+	
+	Длина внутренней дуги в сечении:
+	
+	\[ l_\text{вн} = \frac{\left(\frac{360}{n_\text{к}}-\varphi_2\right) \cdot \pi \cdot \left(\frac{d_\text{серд}}{2}\right)}{180}  = \SI{<<Length_in>>}{\meter}\]
+	
+	Периметр сечения каналов:
+	\[ P_\text{1с} = 2 \cdot h_\text{рс} + l_\out + l_\inner = \SI{<<P1pr>>}{\meter}\]
+	
+	Суммарный периметр проходного сечения:
+	
+	\[ P_\text{сумм} = n_\text{к} \cdot P_\text{1с} = \SI{<<Psumm>>}{\meter}\]
+	
+	Теперь посчитаем гидравлический диаметр канала:
+	
+	\[ d_\text{г} = \frac{4 \cdot F_\text{живсеч}}{P_\text{сумм}} = \SI{<<hydro_d>>}{\meter}\]
+	
+	Коэффициент оребрения:
+	
+	\[ \beta = \frac{P_\text{сумм}}{\pi \cdot d_\out} = <<beta>>\]
+	
+	После того как был найден коэффициент оребрения, нужно рассчитать плотность теплового потока от хладагента. Из расчёта холодильного цикла нам известна разность энтальпий на входе и выходе из испарителя:
+	
+	\[ \Delta i = (\num{<<Ent1>>} - \num{<<Ent0>>}) \si{\joule\per\kilogram} \]  % Может оформить иначе, с результатом %
+	
+	Найдём расход холодильного агента:
+	
+	\[ G_\ha = \frac{Q_\text{и}}{\Delta i} = \SI{<<G_fr>>}{\kilogram\per\second}\]
+	
+	Тогда скорость хладагента:
+	
+	\[ V_\ha = \frac{G_\ha}{n_\text{тр}\cdot\rho_\ha\cdot F_\text{живсеч}} = \SI{<<speed_fr>>}{\meter\per\second}\]
+	
+	Где $n_\text{тр}$ -- число трубок по одному ходу;
+	
+	$\rho_\ha$ -- плотность хладагента, \si{\kilogram\per\cubic\meter}
+	
+	Удельный тепловой поток состороны холодильного агента можно посчитать по следующей формуле:
+	
+	\[ q_\inner(\theta_a) = 0.88 \cdot \sqrt{\frac{V_\ha \cdot \rho_\ha}{d_\text{г}}} \cdot 1.157^{2.5} \cdot \theta_a^{2.5} \]
+	
+	Для наружной поверхности:
+	
+	\[ q_\out(\theta_a) = q_\inner(\theta_a)\cdot \theta_a \]
+	
+	Теперь посчитаем необходимые для составления системы уравнений тепловых плотностей величины от воды. Зададимся скоростью воды $V_\Water = \SI{1}{\meter\per\second}$,
+	
+	Найдём число Рейнольдса для определения режима течения воды:
+	
+	\[ Re_\Water = \frac{V_\Water \cdot d_\out}{v_\Water} = <<Re_w>> \]
+	
+	Так как число Рейнольдса больше 10000 -- то принимаем режим течения турбулентным.
+	
+	Число Прандтля:
+	
+	\[ Pr_\Water = \frac{v_\Water\cdot\rho_\Water\cdot c_\Water}{\lambda_\Water} = <<Pr_w>> \]
+	
+	Где $\lambda_\Water$ -- теплоёмкость воды, \si{\watt\per\meter\per\kelvin};
+	
+	$v_\Water$ -- кинематическая вязкость воды, \si{\square\meter\per\second};
+	
+	$\rho_\Water$ -- плотность воды, \si{\kilogram\per\cubic\meter};
+	
+	$c_\Water$ -- теплоёмкость воды, \si{\joule\per\kilogram\per\kelvin}
+	
+	Чтобы определить коэффициент теплоотдачи со стороны воды посчитаем число Нуссельта. Введём коэффициенты:
+	
+	\[ a_1 = \frac{S_1}{d_\out} = <<a_1>> \]
+	\[ b_1 = a_1 \cdot \frac{\sqrt{3}}{2} = <<b_1>>\]
+	\[ c_1 = 0.36 \cdot \left( \frac{a_1}{b_1} \right)^{0.2} = <<c_1>> \]
+	
+	Коэффициент Нуссельта:
+	
+	\[ Nu_\Water = c_1 \cdot Re_\Water^{0.6} * Pr_\Water^{0.36} = <<Nu_w>> \]
+	
+	Тогда формула определения коэффициента теплоотдачи примет вид:
+	
+	\[ \alpha_\Water = \frac{Nu_\Water\cdot\lambda_\Water}{d_\out} = \SI{<<alpha_w>>}{\watt\per\square\meter\per\kelvin}\]
+	
+	Составим уравнение для определения плотности теплового потока со стороны воды:
+	
+	\[ q_w(\theta_a) = \frac{\theta_m - \theta_a}{\frac{1}{\alpha_\Water} + R_Z + \frac{\delta}{\lambda}} \]
+	
+	Где $R_Z$ -- суммарное термическое сопротивление стенки и загрязнений, принимаем это значение $R_Z = \SI{2,6e-4}{\square\meter\kelvin\per\watt}$;
+	
+	$\delta = \frac{\delta_0 + \delta_1}{2}$ -- средняя толщина ребра;
+	
+	$\lambda = \SI{<<lambda_wall>>}{\watt\per\meter\per\kelvin}$ -- теплопроводность стенки.
+	
+	Графо-аналитически решим систему уравнений плотностей тепловых потоков:
+	
+	\begin{figure}
+		\centering
+		\begin{tikzpicture}
+			\begin{axis}[
+				xlabel={Температура стенки, \textcelsius},
+				ylabel={Плотность теплового потока, \si{\watt\per\square\meter}},
+				legend pos=north west,
+				xmin=0,
+				ymin=0,
+				ymajorgrids=true,
+				grid=major,
+				grid style=dashed,
+				width=0.7\textwidth
+				]
+				
+				\addplot[		% График 1
+				color=blue
+				]
+				table [x=X,y=Y, col sep=comma] {plot1.dat};
+				\legend{\( q_w(\theta_a) \),\( q_{\text{f.нар}}(\theta_a) \)}
+				\addplot[		% График 2
+				color=red
+				]
+				table [x=X,y=Y, col sep=comma] {plot2.dat};
+				\addplot[		% Корень двух уравнений
+				only marks,
+				color=green,
+				]
+				table [x=X,y=Y, col sep=comma] {root.dat};
+			\end{axis}
+		\end{tikzpicture}
+		\caption{Пересечение тепловых потоков в испарителе}
+	\end{figure}
+	\FloatBarrier
+	Решив систему уравнений определяем $\theta_a = \SI{<<theta_a>>}{\degreeCelsius}$. Тогда плотность теплового потока:
+	
+	\[ q_\ha(\theta_a) = \SI{<<q_ha>>}{\watt\per\square\meter}  \]
+	
+	Площадь внутренней поверхности теплопередачи:
+	
+	\[ F_\inner = \frac{Q_\text{и}}{q_\ha(\theta_a)} = \SI{<<Finner>>}{\square\meter} \]
+	
+	Длина одной трубки в аппарате:
+	
+	\[ l_\tr = \frac{F_\inner}{\pi\cdot d_\out} = \SI{<<len_tr>>}{\meter}\]
+	
+	Длина аппарата
+	
+	\[ l_1 = \frac{l_\tr}{n_\tr} = \SI{<<l_1>>}{\meter}\]
+	
+	Принимаем число ходов $z_1 = <<n_hod>>$, тогда общее число трубок испарителя:
+	
+	\[ n_\trI = n_\tr \cdot <<n_hod>> = <<n_11>> \]
+	
+	Длина одной трубки:
+	
+	\[ l_\trI = \frac{l_1}{<<n_hod>>} = \SI{<<l_2>>}{\meter}\]
+	
+	Число рядов шестиугольника:
+	
+	\[ M_1 = \sqrt[3]{\frac{\num{0,75}\cdot F_\inner}{d_\out \cdot l_\trI}} = <<M1>>\]
+	
+	Диаметр трубной решётки:
+	
+	\[ D = M_1 \cdot S_1 = \SI{<<D>>}{\milli\meter} \]
+	
+	Живое сечение:
+	
+	\[ F_\text{жс} = \frac{Q_\text{и}}{\Delta T_\Water \cdot \rho_\Water \cdot c_\Water \cdot V_\Water } = \SI{<<Flive>>}{\square\meter}\]
+	
+	Эквивалентное число трубок по ширине пучка:
+	
+	\[ n_\text{экв} = \num{1,04} \cdot \frac{\sqrt{\pi}}{2} \cdot \sqrt{n_\trI} \cdot 
+	\sqrt{\frac{S_1}{S_1 \cdot 
+	\frac{\sqrt{3}}{2}}} = <<n_treq>>\]
+	
+	Расстояние между перегородками:
+	
+	\[ l_\text{пер} = \frac{F_\text{жс}}{n_\text{экв}\cdot(S_1 - d_\out)} = \SI{<<Lper>>}{\meter}\]
+	
+	Число перегородок:
+	
+	\[ z_\text{пер} = \frac{l_\trI}{l_\text{пер}} = <<QtyPer>>\]
+	
+	Сопротивление воды:
+	
+	\[ \Delta P = \frac{\rho_\Water \cdot V_\Water^2}{2} \cdot \left( \xi_1 + \left( z_\text{пер} + 2 \right) \cdot \xi_2 \right) = \SI{<<dP>>}{\pascal}\]
+	
+	Где $\xi_1 = \num{e-6}$ -- коэффициент сопротивления обтеканию;
+	$\xi_2 = \num{2,5}$ -- коэффициент сопротивления повороту потока.
+	
+	Теперь определим сопротивление хладагента:		% Может сделать подзаголовком, поскольку это отдельная часть
+	
+	Примем высоту испарителя равной диаметру трубной крышки $+\SI{100}{\milli\meter}$; Получим \SI{<<Dplushunded>>}{\milli\meter}	
+	
+	Примем массовое расходное паросодержание $x_1 = 0.15$ на входе в испаритель, а на выходе $x_2 = 1$. По номограмме для горизонтальных труб истинное объёмное паросодержание: $\varphi_3 = 0.825$
+	
+	Влияние статического напора жидкости:
+	
+	\[\Delta P_\text{дфст} = H_\text{исп} \cdot g \cdot \rho_\ha \cdot (1 - \varphi_3) = \SI{<<dP_dfst>>}{\pascal}\]
+	
+	Потери на ускорение потока:
+	
+	\[ \Delta P_\text{дфу} = \frac{(V_\ha \cdot\rho_\ha)^2}{2\cdot\rho_\text{п}} = \SI{<<dP_dfy>>}{\pascal}\]
+	
+	Где $\rho_\text{п}$ -- плотность паров хладагента, \si{\kilogram\per\cubic\meter}
+	
+	Потери на трение:
+	
+	\[ \Delta P_\text{дтр} = \xi_3\cdot\frac{l_\trI}{d_\text{г}}\cdot \frac{(V_\ha \cdot\rho_\ha)^2}{2\cdot\rho_\text{п}}\cdot \psi_\text{тр} = \SI{<<dP_dftr>>}{\pascal}\]
+	
+	Где $\xi_3 = \frac{0.3164}{Re_\ha^{0,25}}$; $Re_\ha = \frac{V_\ha\cdot d_\text{г}}{v_\Water} = <<Re_fr>>$; $\psi_\text{тр} = \num{0,8}$ -- коэффициент трения
+	
+	Потери на местное сопротивление:
+	
+	\[ \Delta P_\text{дфм} = \psi_\text{м} \cdot \frac{l_\trI}{d_\text{г}} \cdot \frac{(V_\ha \cdot\rho_\ha)^2}{2\cdot\rho_\text{п}} \cdot \varphi_3 = \SI{<<dP_dfm>>}{\pascal}\]
+	
+	Где $\psi_\text{м} = 0,05$
+	
+	Общее гидравлическое сопротивление:
+	
+	\[ \Delta p_\text{дф} = \Delta P_\text{дфст} + \Delta P_\text{дфу} + \Delta P_\text{дтр} + \Delta P_\text{дфм} = \SI{<<dP_summ>>}{\pascal} \]
+	
+	
+\end{document}
+
+
+
+
+
+
+

@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1">
+  <Class Name="Innocalc4.MainWindow">
+    <Position X="6.25" Y="4.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>MainWindow.xaml.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="vm" />
+    </ShowAsAssociation>
+    <Lollipop Position="0.2" />
+  </Class>
+  <Class Name="Innocalc4.MainVM" Collapsed="true">
+    <Position X="6.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAASIAAAAYAAAAgBQBQACAloBFAAABiAABAQASAiAA=</HashCode>
+      <FileName>MainVM.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Field Name="calc" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="Innocalc2.Utility.BindHelper" Collapsed="true">
+    <Position X="6.25" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAIAAAAAAAgAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Utility\BindHelper.cs</FileName>
+    </TypeIdentifier>
+    <Lollipop Position="0.134" />
+  </Class>
+  <Class Name="SvgClipboardHelper" Collapsed="true">
+    <Position X="10.5" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AIQCAAAAAAAAIAAABAIAAAAgCAIAAAAAAEAAAAAAAAA=</HashCode>
+      <FileName>Utility\SvgClipBoardHelper.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Innocalc4.CollectionItem&lt;T&gt;">
+    <Position X="8.75" Y="1.5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>Utility\CollectionItem.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Innocalc4.Calc">
+    <Position X="3.25" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AEAAAAgAAAAAAAAAAAAAIAAEACBQAAAAIAISAAAAAAA=</HashCode>
+      <FileName>Calc.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="Innocalc4.Material">
+    <Position X="8.75" Y="2.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAEAAAAA=</HashCode>
+      <FileName>Utility\Material.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>

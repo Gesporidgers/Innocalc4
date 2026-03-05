@@ -1,0 +1,27 @@
+% ===== ОВЕРЛЕЙ =====
+\AddToShipoutPictureBG{%
+	\AtPageLowerLeft{%
+		\includegraphics[width=\paperwidth,height=\paperheight]{Ramka.pdf}%
+	}%
+}
+
+% ===== ТЕКСТ ПОВЕРХ РАМКИ =====
+\AddToShipoutPictureFG{%
+	\begin{tikzpicture}[remember picture,overlay]
+		
+		% НАЗВАНИЕ АППАРАТА
+		\node[
+		anchor=west,
+		font=\small
+		] at ([xshift=105mm,yshift=12mm]current page.south west)
+		{{\gostFont\fontsize{26.04pt}{26.04pt}\selectfont \DeviceName}};
+		
+		% НОМЕР ЛИСТА
+		\node[
+		anchor=center,
+		font=\small
+		] at ([xshift=198mm,yshift=8.5mm]current page.south west)
+		{{\gostFont\fontsize{18pt}{18pt}\selectfont \thepage}};
+		
+	\end{tikzpicture}
+}

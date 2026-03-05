@@ -1,0 +1,89 @@
+\usepackage{amsmath}
+\usepackage{amsfonts} 
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{geometry}
+\usepackage{eso-pic}
+\usepackage{fontspec}
+\usepackage{titlesec} % Для настройки заголовков
+\usepackage{polyglossia}
+\usepackage{tabularx} %таблицы с полями автоширины 
+\usepackage{array}
+\usepackage{placeins}
+\usepackage{float}
+\usepackage{pgfplots}
+\usepackage{pgfplotstable}
+\usepackage{siunitx}
+\usepackage{setspace}
+
+\onehalfspacing
+
+\sisetup{per-mode=fraction, inter-unit-product=\ensuremath{\cdot}, exponent-product=\cdot} % Настройка единиц СИ
+\input{siunitx.cfg}	% конфигурационный файл для siunitx с переводом на русский
+
+
+\setdefaultlanguage[babelshorthands=true]{russian}
+\setotherlanguage{english}
+
+\setmainfont{Times New Roman}[Script=Cyrillic, Mapping=tex-text,]
+\newfontfamily\gostFont[Path = ./]{GOST.ttf}
+
+
+\geometry{
+	left=25mm,
+	right=10mm,
+	top=15mm,
+	bottom=25mm
+}
+
+
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyfoot{} %пустой нижний колонтитул
+\fancyhead{} %пустой верхний колонтитул
+\renewcommand{\headrulewidth}{0pt}
+
+
+\titleformat{\section}
+{\bfseries\centering\uppercase} % Полужирный, по центру, прописные
+{} % Нумерация остутствует
+{0em} % Расстояние
+{}
+
+\titleformat{\subsection}
+{\bfseries\centering} % Полужирный, по центру, прописные
+{} % Нумерация остутствует
+{0em} % Расстояние
+{}
+
+\titlespacing*{\section}{0pt}{1ex}{1ex} % Отступы вокруг заголовка главы
+\titlespacing*{\subsection}{0pt}{1ex}{1ex } % Отступы вокруг заголовка параграфа
+
+\usepackage{caption}
+ 
+%Разделитель номер таблицы                
+
+%Подпись рис. центр
+\captionsetup[figure]{
+	name=Рисунок,
+	justification=centering,
+	labelsep=endash, 
+	format=plain,
+	font={singlespacing},
+	skip=0ex, 
+}                       
+
+%Подпись табл. справа
+\captionsetup[table]{
+	justification=raggedright,
+	margin={.63cm,0cm},
+	labelsep=endash, 
+	format=plain, 
+	singlelinecheck=false,
+	font={singlespacing},
+} 
+
+\renewcommand{\arraystretch}{1.5}
+
+\floatplacement{figure}{hbt} %в месте вызова или внизу станицы
+\floatplacement{table}{hbt}

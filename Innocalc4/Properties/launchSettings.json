@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Innocalc4 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Innocalc4 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}
