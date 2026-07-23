@@ -1,5 +1,7 @@
 # Innocalc4
 
+![.Net](https://img.shields.io/badge/.NET-5C2D91?style=for-the-badge&logo=.net&logoColor=white) ![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white)  ![LaTeX](https://img.shields.io/badge/latex-%23008080.svg?style=for-the-badge&logo=latex&logoColor=white)
+
 Приложение `Innocalc4` — это WinUI 3 десктопное приложение для расчёта параметров испарителя и генерации отчётного PDF.
 
 ## Обзор
@@ -64,7 +66,7 @@
 
 - Windows 10 или выше
 - .NET 8 SDK
-- Visual Studio 2022/2026 с поддержкой WinUI 3 и C#
+- ![Visual Studio](https://img.shields.io/badge/Visual%20Studio-5C2D91.svg?style=for-the-badge&logo=visual-studio&logoColor=white) 2022/2026 с поддержкой WinUI 3 и C#
 - `xelatex` в PATH, если нужно компилировать PDF через окно генератора
 
 ### Быстрая сборка
