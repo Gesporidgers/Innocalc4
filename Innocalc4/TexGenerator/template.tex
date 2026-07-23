@@ -42,7 +42,8 @@
 		\caption{Исходные данные}
 		\begin{tabular}{|c|c|c|c|}
 		\hline
-		\textbf{Физическая величина} & \textbf{Размерность} & \textbf{Вода} & \textbf{<<frehon>>} \\
+		\textbf{Физическая величина} & \textbf{Размерность} & \textbf{Вода} & \textbf{<<frehon>>
+		} \\
 		\hline
 		Удельная теплоёмкость & \si{\joule\per\kilogram\per\kelvin}
 		 & <<c_w>> &  \\
@@ -199,7 +200,7 @@
 	
 	\[ Re_\Water = \frac{V_\Water \cdot d_\out}{v_\Water} = <<Re_w>> \]
 	
-	Так как число Рейнольдса больше 10000 -- то принимаем режим течения турбулентным.
+	Так как число Рейнольдса больше 10000, то принимаем режим течения турбулентным.
 	
 	Число Прандтля:
 	
@@ -254,7 +255,8 @@
 				width=0.7\textwidth
 				]
 				
-				\addplot[		% График 1
+				\addplot[
+				dashdotted,		% График 1
 				color=blue
 				]
 				table [x=X,y=Y, col sep=comma] {plot1.dat};
