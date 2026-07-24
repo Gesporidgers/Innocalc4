@@ -26,7 +26,7 @@ namespace Innocalc4
 		}
 		public double c_DeltaT(int Q0, int G_water) => Q0 * 1000 / (G_water / 3600.0 * water.SpecificHeat.JoulesPerKilogramKelvin * water.Density.Value);
 
-		public double c_ThetaM(double Dt, int Tw1, double Tw2, int T_boil) => (Dt) / double.Log((Tw1 - T_boil) / (Tw2 - T_boil));
+		public double c_ThetaM(double Dt, int Tw1, double Tw2, int T_boil) => (Dt) / double.Log((Tw2 - T_boil) / (Tw1 - T_boil));
 
 		public double c_Ssect(float d, float phi) => double.Pi * (d / 2) * (d / 2) * (phi / 360.0) - ((d * d * double.Sin(phi.Degrees().Radians)) / 8);
 		public double c_Slive(float d_in, float d_core, int n_ch, double s_trap, double s_sect_out, double s_sect_in) => (double.Pi * (d_in * d_in - d_core * d_core) / 4)

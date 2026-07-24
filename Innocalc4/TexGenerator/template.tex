@@ -33,7 +33,7 @@
 	
 	Тепловая нагрузка -- \SI{<<Q0>>}{\kW}
 	
-	Температура воды на входе в испаритель -- \SI{<<Twater>>}{\degreeCelsius}
+	Температура воды на выходе из испарителя -- \SI{<<Twater>>}{\degreeCelsius}
 	
 	Расход воды -- \SI{<<Gwater>>}{\cubic\meter\per\hour}
 	
@@ -72,15 +72,15 @@
 	
 	$\rho_\Water$ -- плотность воды, \si{\kilogram\per\cubic\meter} \\
 	
-	Тогда температура охлаждаемой воды на выходе из испарителя определится как:
+	Тогда температура охлаждаемой воды на входе в испаритель определится как:
 	
-	\[  T_\text{в2} = T_\text{в1} - \Delta T_\Water = \SI{<<Tw2>>}{\degreeCelsius}\]
+	\[  T_\text{в2} = T_\text{в1} + \Delta T_\Water = \SI{<<Tw2>>}{\degreeCelsius}\]
 	
 	где $T_\text{в1}$ -- Температура воды на входе в испаритель, \textcelsius;
 	
 	Среднюю логарифмическую разность температур найдём из формулы:
 	
-	\[ \theta_m = \frac{\Delta T_\Water}{\ln{\left( \frac{T_\text{в1} - T_\boil}{T_\text{в2} - T_\boil}\right) }} \] \\
+	\[ \theta_m = \frac{\Delta T_\Water}{\ln{\left( \frac{T_\text{в2} - T_\boil}{T_\text{в1} - T_\boil}\right) }} \] \\
 	
 	где $T_\boil$ -- температура кипения хладагента, \textcelsius. В расчёте мы принимаем её
 	равной \SI{<<Tboil>>}{\degreeCelsius} из расчёта холодильного цикла.

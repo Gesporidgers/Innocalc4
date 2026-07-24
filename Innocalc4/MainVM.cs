@@ -309,7 +309,7 @@ namespace Innocalc4
 			P1pr, Psumm, beta, hydro_d, dI, Re_fr, Re_w, Nu_w, alpha_w;
 			calc = new Calc(TW1.DegreesCelsius().Kelvins, TBoil.DegreesCelsius().Kelvins, (float)P_boil, SelectedFreon.index);
 			Dt = calc.c_DeltaT(Q0, G_water);
-			Tw2 = (10 + 273.15) - Dt;
+			Tw2 = (TW1 + 273.15) + Dt;
 			ThetaM = calc.c_ThetaM(Dt, TW1 + 273, Tw2, TBoil + 273);
 			S_trap = ((Sigma0 + Sigma1) * .001) / 2 * (H_rs * .001);
 			Ssect_out = calc.c_Ssect(D_in * .001f, Phi1);

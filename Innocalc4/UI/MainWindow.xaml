@@ -43,8 +43,6 @@
             <NumberBox Grid.Column="1" Grid.Row="2" Value="{Binding Path=TCond, Mode=TwoWay, Converter={StaticResource ToFloatConverter}}"/>
             <TextBlock Text="Мощность испарителя:" Grid.Column="2" Grid.Row="0" VerticalAlignment="Center"/>
             <NumberBox Grid.Column="3" Grid.Row="0" Value="{Binding Path=Q0, Mode=TwoWay, Converter={StaticResource ToFloatConverter}}"/>
-            <TextBlock Text="Давление кипения:" Grid.Column="2" Grid.Row="1" VerticalAlignment="Center"/>
-            <NumberBox Grid.Column="3" Grid.Row="1" Value="{Binding Path=P_boil, Mode=TwoWay, Converter={StaticResource ToFloatConverter}}"/>
             <TextBlock Text="Расход охлаждающей воды:" Grid.Column="2" Grid.Row="2" VerticalAlignment="Center"/>
             <NumberBox Grid.Column="3" Grid.Row="2" Value="{Binding Path=G_water, Mode=TwoWay, Converter={StaticResource ToFloatConverter}}"/>
             <TextBlock Text="Название хладагента:" Grid.Column="2" Grid.Row="3" VerticalAlignment="Center"/>
@@ -75,9 +73,9 @@
             <NumberBox Grid.Column="3" Grid.Row="0" Value="{Binding Path=D_in, Mode=TwoWay, Converter={StaticResource ToFloatConverter}}"/>
             <TextBlock Text="Число трубок по одному ходу:" Grid.Column="0" Grid.Row="1" VerticalAlignment="Center"/>
             <NumberBox Grid.Column="1" Grid.Row="1" Value="{Binding Path=N_tubes, Mode=TwoWay, Converter={StaticResource ToIntConverter}}"/>
-            <TextBlock Text="Число каналов:" Grid.Column="2" Grid.Row="1" VerticalAlignment="Center"/>
+            <TextBlock Text="Число каналов стержня:" Grid.Column="2" Grid.Row="1" VerticalAlignment="Center"/>
             <NumberBox Grid.Column="3" Grid.Row="1" Minimum="1" SpinButtonPlacementMode="Inline" SmallChange="1" Value="{Binding Path=N_ch, Mode=TwoWay, Converter={StaticResource ToIntConverter}}"/>
-            <TextBlock Text="Число ходов:" Grid.Column="0" Grid.Row="2" VerticalAlignment="Center"/>
+            <TextBlock Text="Число ходов по хладагенту:" Grid.Column="0" Grid.Row="2" VerticalAlignment="Center"/>
             <NumberBox Grid.Column="1" Grid.Row="2" Minimum="1" SpinButtonPlacementMode="Inline" SmallChange="1" Value="{Binding Path=N_hod, Mode=TwoWay, Converter={StaticResource ToIntConverter}}"/>
             <TextBlock Text="Расстояние между трубками:" Grid.Column="0" Grid.Row="3" VerticalAlignment="Center"/>
             <NumberBox Grid.Column="1" Grid.Row="3" Value="{Binding Path=S1, Mode=TwoWay, Converter={StaticResource ToFloatConverter}}"/>
